@@ -1,0 +1,124 @@
+@startuml ERLogical
+top to bottom direction
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam linetype ortho
+hide circle
+skinparam entity {
+  BackgroundColor #F3F7FC
+  BorderColor #2F5597
+  ArrowColor #2F5597
+}
+
+entity "Departments\nПодразделения" as E_Departments {
+  * DepartmentId : int <<PK>>
+  --
+  * Name : nvarchar(100)
+  Description : nvarchar(200)
+}
+
+entity "Positions\nДолжности" as E_Positions {
+  * PositionId : int <<PK>>
+  --
+  * Title : nvarchar(100)
+  * BaseSalary : decimal(12,2)
+}
+
+entity "Employees\nСотрудники" as E_Employees {
+  * EmployeeId : int <<PK>>
+  --
+  * LastName : nvarchar(50)
+  * FirstName : nvarchar(50)
+  MiddleName : nvarchar(50)
+  * DepartmentId : int <<FK>>
+  * PositionId : int <<FK>>
+  * Salary : decimal(12,2)
+  * HireDate : date
+  DismissalDate : date
+  * ChildrenCount : int
+  * BonusPercent : decimal(5,2)
+  * Allowance : decimal(12,2)
+  * IsActive : bit
+}
+
+entity "Roles\nРоли" as E_Roles {
+  * RoleId : int <<PK>>
+  --
+  * Code : nvarchar(20)
+  * Name : nvarchar(50)
+}
+
+entity "Users\nПользователи" as E_Users {
+  * UserId : int <<PK>>
+  --
+  * Login : nvarchar(50)
+  * PasswordHash : nvarchar(200)
+  * FullName : nvarchar(150)
+  * RoleId : int <<FK>>
+  EmployeeId : int <<FK>>
+  * IsBlocked : bit
+}
+
+entity "PayPeriods\nРасчетные периоды" as E_PayPeriods {
+  * PeriodId : int <<PK>>
+  --
+  * Year : int
+  * Month : int
+  * StartDate : date
+  * EndDate : date
+  * WorkDaysNorm : int
+  * IsClosed : bit
+  * CreatedAt : datetime2
+}
+
+entity "Timesheets\nТабель" as E_Timesheets {
+  * TimesheetId : int <<PK>>
+  --
+  * PeriodId : int <<FK>>
+  * EmployeeId : int <<FK>>
+  * WorkedDays : int
+  * SickDays : int
+  * VacationDays : int
+  * OtherDeduction : decimal(12,2)
+  Note : nvarchar(200)
+}
+
+entity "Payrolls\nРасчеты" as E_Payrolls {
+  * PayrollId : int <<PK>>
+  --
+  * PeriodId : int <<FK>>
+  * EmployeeId : int <<FK>>
+  * SalaryAmount : decimal(12,2)
+  * BonusAmount : decimal(12,2)
+  * AllowanceAmount : decimal(12,2)
+  * GrossAmount : decimal(12,2)
+  * NdflAmount : decimal(12,2)
+  * OtherDeduction : decimal(12,2)
+  * NetAmount : decimal(12,2)
+  * ContributionsAmount : decimal(12,2)
+  * Status : tinyint
+  * CalculatedAt : datetime2
+  CalculatedBy : int <<FK>>
+}
+
+entity "PayrollDetails\nСтроки расчета" as E_PayrollDetails {
+  * DetailId : int <<PK>>
+  --
+  * PayrollId : int <<FK>>
+  * DetailType : nvarchar(20)
+  * Name : nvarchar(100)
+  * Amount : decimal(12,2)
+}
+
+E_Departments ||--o{ E_Employees
+E_Positions ||--o{ E_Employees
+E_Roles ||--o{ E_Users
+E_Employees |o--o| E_Users
+E_PayPeriods ||--o{ E_Timesheets
+E_Employees ||--o{ E_Timesheets
+E_PayPeriods ||--o{ E_Payrolls
+E_Employees ||--o{ E_Payrolls
+E_Users |o--o{ E_Payrolls
+E_Payrolls ||--o{ E_PayrollDetails
+@enduml
