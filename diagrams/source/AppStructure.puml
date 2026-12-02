@@ -1,0 +1,64 @@
+@startuml AppStructure
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #7F7F7F
+}
+skinparam component {
+  BackgroundColor #F3F7FC
+  BorderColor #2F5597
+}
+
+package "Уровень представления" {
+  [LoginForm] as Login
+  [MainForm] as Main
+  [EmployeesForm] as Emp
+  [TimesheetForm] as Sheet
+  [PayrollForm] as Pay
+  [ReportForm] as Report
+  [UsersForm] as Users
+}
+
+package "Уровень доступа к данным" {
+  component "PayrollDataSet\n(.xsd)" as DS
+  [TableAdapters] as TA
+  [BindingSource] as BS
+  [Db] as Db
+}
+
+package "Уровень бизнес-логики" {
+  [Auth] as Auth
+  [PayrollService] as Service
+  [DataLoaders] as Loaders
+}
+
+database "SQL Server\nPayrollDB" {
+  [Таблицы] as Tables
+  [Хранимые процедуры] as Procs
+  [Представление] as View
+}
+
+Login --> Auth
+Main --> Emp
+Main --> Sheet
+Main --> Pay
+Main --> Report
+Main --> Users
+Emp --> BS
+Sheet --> BS
+Pay --> BS
+Report --> Loaders
+Users --> BS
+BS --> DS
+DS --> TA
+TA --> Db
+Pay --> Service
+Service --> Procs
+Loaders --> View
+Auth --> Tables
+Db --> Tables
+TA --> Tables
+@enduml
