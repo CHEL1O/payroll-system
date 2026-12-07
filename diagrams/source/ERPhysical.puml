@@ -1,0 +1,124 @@
+@startuml ERPhysical
+top to bottom direction
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 10
+skinparam shadowing false
+skinparam linetype ortho
+hide circle
+skinparam entity {
+  BackgroundColor #F3F7FC
+  BorderColor #2F5597
+  ArrowColor #2F5597
+}
+
+entity "dbo.Roles" as R {
+  * RoleId : int IDENTITY <<PK>>
+  --
+  * Code : nvarchar(20) UNIQUE
+  * Name : nvarchar(50) UNIQUE
+}
+
+entity "dbo.Departments" as D {
+  * DepartmentId : int IDENTITY <<PK>>
+  --
+  * Name : nvarchar(100) UNIQUE
+  Description : nvarchar(200)
+}
+
+entity "dbo.Positions" as P {
+  * PositionId : int IDENTITY <<PK>>
+  --
+  * Title : nvarchar(100) UNIQUE
+  * BaseSalary : decimal(12,2) CHECK >= 0
+}
+
+entity "dbo.Employees" as E {
+  * EmployeeId : int IDENTITY <<PK>>
+  --
+  * LastName : nvarchar(50)
+  * FirstName : nvarchar(50)
+  MiddleName : nvarchar(50)
+  * DepartmentId : int <<FK>>
+  * PositionId : int <<FK>>
+  * Salary : decimal(12,2) CHECK >= 0
+  * HireDate : date
+  DismissalDate : date
+  * ChildrenCount : int CHECK 0..10
+  * BonusPercent : decimal(5,2) CHECK 0..100
+  * Allowance : decimal(12,2) CHECK >= 0
+  * IsActive : bit
+}
+
+entity "dbo.Users" as U {
+  * UserId : int IDENTITY <<PK>>
+  --
+  * Login : nvarchar(50) UNIQUE
+  * PasswordHash : nvarchar(200)
+  * FullName : nvarchar(150)
+  * RoleId : int <<FK>>
+  EmployeeId : int <<FK>> UNIQUE
+  * IsBlocked : bit
+}
+
+entity "dbo.PayPeriods" as PP {
+  * PeriodId : int IDENTITY <<PK>>
+  --
+  * Year : int CHECK 2000..2100
+  * Month : int CHECK 1..12
+  * StartDate : date
+  * EndDate : date
+  * WorkDaysNorm : int CHECK 1..31
+  * IsClosed : bit
+  * CreatedAt : datetime2
+}
+
+entity "dbo.Timesheets" as T {
+  * TimesheetId : int IDENTITY <<PK>>
+  --
+  * PeriodId : int <<FK>>
+  * EmployeeId : int <<FK>>
+  * WorkedDays : int CHECK 0..31
+  * SickDays : int CHECK 0..31
+  * VacationDays : int CHECK 0..31
+  * OtherDeduction : decimal(12,2) CHECK >= 0
+  Note : nvarchar(200)
+}
+
+entity "dbo.Payrolls" as PR {
+  * PayrollId : int IDENTITY <<PK>>
+  --
+  * PeriodId : int <<FK>>
+  * EmployeeId : int <<FK>>
+  * SalaryAmount : decimal(12,2)
+  * BonusAmount : decimal(12,2)
+  * AllowanceAmount : decimal(12,2)
+  * GrossAmount : decimal(12,2)
+  * NdflAmount : decimal(12,2)
+  * OtherDeduction : decimal(12,2)
+  * NetAmount : decimal(12,2)
+  * ContributionsAmount : decimal(12,2)
+  * Status : tinyint CHECK 1..3
+  * CalculatedAt : datetime2
+  CalculatedBy : int <<FK>>
+}
+
+entity "dbo.PayrollDetails" as PD {
+  * DetailId : int IDENTITY <<PK>>
+  --
+  * PayrollId : int <<FK>> ON DELETE CASCADE
+  * DetailType : nvarchar(20) CHECK IN (...)
+  * Name : nvarchar(100)
+  * Amount : decimal(12,2) CHECK >= 0
+}
+
+D ||--o{ E
+P ||--o{ E
+R ||--o{ U
+E |o--o| U
+PP ||--o{ T
+E ||--o{ T
+PP ||--o{ PR
+E ||--o{ PR
+U |o--o{ PR
+PR ||--o{ PD
+@enduml
