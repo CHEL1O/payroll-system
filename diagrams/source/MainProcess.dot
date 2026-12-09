@@ -1,0 +1,41 @@
+digraph MainProcess {
+  graph [rankdir=TB, bgcolor="white", fontname="Georgia", fontsize=12, nodesep=0.45, ranksep=0.38, pad=0.25, dpi=150];
+  node [fontname="Georgia", fontsize=12, style="filled", fillcolor="#F3F7FC", color="#2F5597", penwidth=1.2, margin="0.14,0.07"];
+  edge [fontname="Georgia", fontsize=11, color="#404040", arrowsize=0.8];
+
+  start [shape=ellipse, label="Начало", fillcolor="#E2EFDA"];
+  input [shape=parallelogram, label="Ввод: расчетный период,\nпользователь"];
+  qOpen [shape=diamond, label="Период\nоткрыт?"];
+  qSheet [shape=diamond, label="Табель\nзаполнен?"];
+  qStatus [shape=diamond, label="Есть утвержденные\nили выплаченные\nрасчеты?"];
+  err [shape=parallelogram, label="Сообщение\nоб ошибке", fillcolor="#FCE4E4"];
+  begin [shape=box, label="Начать транзакцию"];
+  del [shape=box, label="Удалить черновики\nрасчетов периода"];
+  loop [shape=box, label="Для каждого сотрудника\nиз табеля"];
+  calc [shape=box, label="Рассчитать оклад, премию,\nнадбавку, НДФЛ, взносы"];
+  save [shape=box, label="Сохранить Payrolls\nи PayrollDetails"];
+  commit [shape=box, label="Зафиксировать\nтранзакцию"];
+  rollback [shape=box, label="Откатить\nтранзакцию", fillcolor="#FCE4E4"];
+  out [shape=parallelogram, label="Вывод итогов расчета"];
+  stop [shape=ellipse, label="Конец", fillcolor="#E2EFDA"];
+
+  start -> input;
+  input -> qOpen;
+  qOpen -> qSheet [label="да"];
+  qOpen -> err [label="нет"];
+  qSheet -> qStatus [label="да"];
+  qSheet -> err [label="нет"];
+  qStatus -> err [label="да"];
+  qStatus -> begin [label="нет"];
+  begin -> del;
+  del -> loop;
+  loop -> calc;
+  calc -> save;
+  save -> commit;
+  commit -> out;
+  out -> stop;
+  calc -> rollback [label="ошибка", style=dashed];
+  save -> rollback [label="ошибка", style=dashed];
+  rollback -> err;
+  err -> stop;
+}

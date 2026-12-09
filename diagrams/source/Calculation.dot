@@ -1,0 +1,46 @@
+digraph Calculation {
+  graph [rankdir=TB, bgcolor="white", fontname="Georgia", fontsize=12, nodesep=0.4, ranksep=0.32, pad=0.25, dpi=150];
+  node [fontname="Georgia", fontsize=12, style="filled", fillcolor="#F3F7FC", color="#2F5597", penwidth=1.2, margin="0.14,0.07"];
+  edge [fontname="Georgia", fontsize=11, color="#404040", arrowsize=0.8];
+
+  start [shape=ellipse, label="Начало", fillcolor="#E2EFDA"];
+  input [shape=parallelogram, label="Ввод: Salary, WorkedDays,\nNormDays, BonusPercent,\nAllowance, ChildrenCount,\nOtherDeduction"];
+  salary [shape=box, label="SalaryAmount =\nSalary × WorkedDays / NormDays"];
+  bonus [shape=box, label="BonusAmount =\nSalaryAmount × BonusPercent / 100"];
+  gross [shape=box, label="GrossAmount =\nSalaryAmount + BonusAmount +\nAllowance"];
+  qChild [shape=diamond, label="ChildrenCount?"];
+  c0 [shape=box, label="ChildDeduction = 0"];
+  c1 [shape=box, label="ChildDeduction = 1400"];
+  c2 [shape=box, label="ChildDeduction = 2800"];
+  c3 [shape=box, label="ChildDeduction = 5800"];
+  base [shape=box, label="TaxBase = max(GrossAmount -\nChildDeduction, 0)"];
+  ndfl [shape=box, label="NdflAmount = TaxBase × 0,13"];
+  net [shape=box, label="NetAmount = GrossAmount -\nNdflAmount - OtherDeduction"];
+  contr [shape=box, label="ContributionsAmount =\nGrossAmount × 0,302"];
+  qNet [shape=diamond, label="NetAmount >= 0?"];
+  err [shape=parallelogram, label="Сообщение\nоб ошибке", fillcolor="#FCE4E4"];
+  out [shape=parallelogram, label="Вывод: SalaryAmount, BonusAmount,\nGrossAmount, NdflAmount, NetAmount,\nContributionsAmount"];
+  stop [shape=ellipse, label="Конец", fillcolor="#E2EFDA"];
+
+  start -> input;
+  input -> salary;
+  salary -> bonus;
+  bonus -> gross;
+  gross -> qChild;
+  qChild -> c0 [label="0"];
+  qChild -> c1 [label="1"];
+  qChild -> c2 [label="2"];
+  qChild -> c3 [label="3 и более"];
+  c0 -> base;
+  c1 -> base;
+  c2 -> base;
+  c3 -> base;
+  base -> ndfl;
+  ndfl -> net;
+  net -> contr;
+  contr -> qNet;
+  qNet -> out [label="да"];
+  qNet -> err [label="нет"];
+  out -> stop;
+  err -> stop;
+}

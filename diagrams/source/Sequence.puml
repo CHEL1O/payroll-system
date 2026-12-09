@@ -1,0 +1,42 @@
+@startuml Sequence
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ArrowColor #2F5597
+  LifeLineBorderColor #7F7F7F
+  ParticipantBorderColor #2F5597
+  ParticipantBackgroundColor #F3F7FC
+}
+
+actor "Пользователь" as User
+participant "PayrollForm" as Form
+participant "PayrollService" as Service
+participant "sp_CalculatePayroll" as SP
+database "PayrollDB" as DB
+
+User -> Form : выбрать период и\nнажать «Рассчитать»
+Form -> User : запрос подтверждения
+User -> Form : подтверждение
+Form -> Service : Calculate(periodId, userId)
+Service -> SP : EXEC sp_CalculatePayroll
+SP -> DB : проверить период, табель,\nстатусы расчетов
+
+alt данные некорректны
+  DB --> SP : результат проверки
+  SP --> Service : THROW с сообщением
+  Service --> Form : SqlException
+  Form --> User : сообщение об ошибке
+else данные корректны
+  SP -> DB : BEGIN TRANSACTION
+  SP -> DB : удалить черновики периода
+  SP -> DB : рассчитать начисления\nи удержания
+  SP -> DB : INSERT Payrolls, PayrollDetails
+  SP -> DB : COMMIT TRANSACTION
+  SP --> Service : итоги расчета
+  Service --> Form : итоги расчета
+  Form -> DB : Fill Payrolls
+  Form --> User : сообщение и ведомость
+end
+@enduml

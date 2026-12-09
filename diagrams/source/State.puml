@@ -1,0 +1,25 @@
+@startuml State
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #F3F7FC
+  BorderColor #2F5597
+}
+
+state "Рассчитано\n(Status = 1)" as Calculated
+state "Утверждено\n(Status = 2)" as Approved
+state "Выплачено\n(Status = 3)" as Paid
+
+[*] --> Calculated : расчет выполнен
+Calculated --> Approved : утвердить
+Approved --> Paid : выплатить
+Calculated --> Calculated : повторный расчет
+Paid --> [*]
+
+note right of Calculated
+  Повторный расчет разрешен,
+  пока нет утвержденных
+  или выплаченных записей
+end note
+@enduml
