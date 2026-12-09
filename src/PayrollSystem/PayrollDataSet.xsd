@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="PayrollDataSet" targetNamespace="http://tempuri.org/PayrollDataSet.xsd" xmlns:mstns="http://tempuri.org/PayrollDataSet.xsd" xmlns="http://tempuri.org/PayrollDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:element name="PayrollDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Roles">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="RoleId" type="xs:int" msdata:ReadOnly="true" msdata:AutoIncrement="true" />
+              <xs:element name="Code" type="xs:string" msdata:MaxLength="20" />
+              <xs:element name="Name" type="xs:string" msdata:MaxLength="50" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Departments">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="DepartmentId" type="xs:int" msdata:ReadOnly="true" msdata:AutoIncrement="true" />
+              <xs:element name="Name" type="xs:string" msdata:MaxLength="100" />
+              <xs:element name="Description" type="xs:string" msdata:MaxLength="200" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Positions">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PositionId" type="xs:int" msdata:ReadOnly="true" msdata:AutoIncrement="true" />
+              <xs:element name="Title" type="xs:string" msdata:MaxLength="100" />
+              <xs:element name="BaseSalary" type="xs:decimal" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Employees">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="EmployeeId" type="xs:int" msdata:ReadOnly="true" msdata:AutoIncrement="true" />
+              <xs:element name="LastName" type="xs:string" msdata:MaxLength="50" />
+              <xs:element name="FirstName" type="xs:string" msdata:MaxLength="50" />
+              <xs:element name="MiddleName" type="xs:string" msdata:MaxLength="50" minOccurs="0" />
+              <xs:element name="DepartmentId" type="xs:int" />
+              <xs:element name="PositionId" type="xs:int" />
+              <xs:element name="Salary" type="xs:decimal" />
+              <xs:element name="HireDate" type="xs:dateTime" msdata:DataType="System.DateTime" />
+              <xs:element name="DismissalDate" type="xs:dateTime" msdata:DataType="System.DateTime" minOccurs="0" />
+              <xs:element name="ChildrenCount" type="xs:int" />
+              <xs:element name="BonusPercent" type="xs:decimal" />
+              <xs:element name="Allowance" type="xs:decimal" />
+              <xs:element name="IsActive" type="xs:boolean" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Users">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="UserId" type="xs:int" msdata:ReadOnly="true" msdata:AutoIncrement="true" />
+              <xs:element name="Login" type="xs:string" msdata:MaxLength="50" />
+              <xs:element name="PasswordHash" type="xs:string" msdata:MaxLength="200" />
+              <xs:element name="FullName" type="xs:string" msdata:MaxLength="150" />
+              <xs:element name="RoleId" type="xs:int" />
+              <xs:element name="EmployeeId" type="xs:int" minOccurs="0" />
+              <xs:element name="IsBlocked" type="xs:boolean" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="PayPeriods">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PeriodId" type="xs:int" msdata:ReadOnly="true" msdata:AutoIncrement="true" />
+              <xs:element name="Year" type="xs:int" />
+              <xs:element name="Month" type="xs:int" />
+              <xs:element name="StartDate" type="xs:dateTime" msdata:DataType="System.DateTime" />
+              <xs:element name="EndDate" type="xs:dateTime" msdata:DataType="System.DateTime" />
+              <xs:element name="WorkDaysNorm" type="xs:int" />
+              <xs:element name="IsClosed" type="xs:boolean" />
+              <xs:element name="CreatedAt" type="xs:dateTime" msdata:DataType="System.DateTime" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Timesheets">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TimesheetId" type="xs:int" msdata:ReadOnly="true" msdata:AutoIncrement="true" />
+              <xs:element name="PeriodId" type="xs:int" />
+              <xs:element name="EmployeeId" type="xs:int" />
+              <xs:element name="WorkedDays" type="xs:int" />
+              <xs:element name="SickDays" type="xs:int" />
+              <xs:element name="VacationDays" type="xs:int" />
+              <xs:element name="OtherDeduction" type="xs:decimal" />
+              <xs:element name="Note" type="xs:string" msdata:MaxLength="200" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Payrolls">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PayrollId" type="xs:int" msdata:ReadOnly="true" msdata:AutoIncrement="true" />
+              <xs:element name="PeriodId" type="xs:int" />
+              <xs:element name="EmployeeId" type="xs:int" />
+              <xs:element name="SalaryAmount" type="xs:decimal" />
+              <xs:element name="BonusAmount" type="xs:decimal" />
+              <xs:element name="AllowanceAmount" type="xs:decimal" />
+              <xs:element name="GrossAmount" type="xs:decimal" />
+              <xs:element name="NdflAmount" type="xs:decimal" />
+              <xs:element name="OtherDeduction" type="xs:decimal" />
+              <xs:element name="NetAmount" type="xs:decimal" />
+              <xs:element name="ContributionsAmount" type="xs:decimal" />
+              <xs:element name="Status" type="xs:unsignedByte" />
+              <xs:element name="CalculatedAt" type="xs:dateTime" msdata:DataType="System.DateTime" />
+              <xs:element name="CalculatedBy" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="PayrollDetails">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="DetailId" type="xs:int" msdata:ReadOnly="true" msdata:AutoIncrement="true" />
+              <xs:element name="PayrollId" type="xs:int" />
+              <xs:element name="DetailType" type="xs:string" msdata:MaxLength="20" />
+              <xs:element name="Name" type="xs:string" msdata:MaxLength="100" />
+              <xs:element name="Amount" type="xs:decimal" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="PK_Roles" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:Roles" />
+      <xs:field xpath="mstns:RoleId" />
+    </xs:unique>
+    <xs:unique name="PK_Departments" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:Departments" />
+      <xs:field xpath="mstns:DepartmentId" />
+    </xs:unique>
+    <xs:unique name="PK_Positions" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:Positions" />
+      <xs:field xpath="mstns:PositionId" />
+    </xs:unique>
+    <xs:unique name="PK_Employees" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:Employees" />
+      <xs:field xpath="mstns:EmployeeId" />
+    </xs:unique>
+    <xs:unique name="PK_Users" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:Users" />
+      <xs:field xpath="mstns:UserId" />
+    </xs:unique>
+    <xs:unique name="PK_PayPeriods" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:PayPeriods" />
+      <xs:field xpath="mstns:PeriodId" />
+    </xs:unique>
+    <xs:unique name="PK_Timesheets" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:Timesheets" />
+      <xs:field xpath="mstns:TimesheetId" />
+    </xs:unique>
+    <xs:unique name="PK_Payrolls" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:Payrolls" />
+      <xs:field xpath="mstns:PayrollId" />
+    </xs:unique>
+    <xs:unique name="PK_PayrollDetails" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:PayrollDetails" />
+      <xs:field xpath="mstns:DetailId" />
+    </xs:unique>
+    <xs:keyref name="FK_Employees_Departments" refer="PK_Departments">
+      <xs:selector xpath=".//mstns:Employees" />
+      <xs:field xpath="mstns:DepartmentId" />
+    </xs:keyref>
+    <xs:keyref name="FK_Employees_Positions" refer="PK_Positions">
+      <xs:selector xpath=".//mstns:Employees" />
+      <xs:field xpath="mstns:PositionId" />
+    </xs:keyref>
+    <xs:keyref name="FK_Users_Roles" refer="PK_Roles">
+      <xs:selector xpath=".//mstns:Users" />
+      <xs:field xpath="mstns:RoleId" />
+    </xs:keyref>
+    <xs:keyref name="FK_Users_Employees" refer="PK_Employees">
+      <xs:selector xpath=".//mstns:Users" />
+      <xs:field xpath="mstns:EmployeeId" />
+    </xs:keyref>
+    <xs:keyref name="FK_Timesheets_PayPeriods" refer="PK_PayPeriods">
+      <xs:selector xpath=".//mstns:Timesheets" />
+      <xs:field xpath="mstns:PeriodId" />
+    </xs:keyref>
+    <xs:keyref name="FK_Timesheets_Employees" refer="PK_Employees">
+      <xs:selector xpath=".//mstns:Timesheets" />
+      <xs:field xpath="mstns:EmployeeId" />
+    </xs:keyref>
+    <xs:keyref name="FK_Payrolls_PayPeriods" refer="PK_PayPeriods">
+      <xs:selector xpath=".//mstns:Payrolls" />
+      <xs:field xpath="mstns:PeriodId" />
+    </xs:keyref>
+    <xs:keyref name="FK_Payrolls_Employees" refer="PK_Employees">
+      <xs:selector xpath=".//mstns:Payrolls" />
+      <xs:field xpath="mstns:EmployeeId" />
+    </xs:keyref>
+    <xs:keyref name="FK_Payrolls_Users" refer="PK_Users">
+      <xs:selector xpath=".//mstns:Payrolls" />
+      <xs:field xpath="mstns:CalculatedBy" />
+    </xs:keyref>
+    <xs:keyref name="FK_PayrollDetails_Payrolls" refer="PK_Payrolls">
+      <xs:selector xpath=".//mstns:PayrollDetails" />
+      <xs:field xpath="mstns:PayrollId" />
+    </xs:keyref>
+  </xs:element>
+</xs:schema>
